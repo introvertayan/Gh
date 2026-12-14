@@ -1,0 +1,15 @@
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Debug APK
+        run: |
+          SETTINGS=$(find extracted_project -name "settings.gradle*" | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "settings.gradle not found"
+            find extracted_project -maxdepth 4
+            exit 1
+          fi
+          cd "$(dirname "$SETTINGS")"
+          gradle assembleDebug --stacktrace
